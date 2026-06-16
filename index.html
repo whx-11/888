@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>笑话推荐系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .header h1 span {
+            font-size: 3rem;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section h2 span {
+            font-size: 1.3rem;
+        }
+        
+        .section p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .feature-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-item .icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .feature-item h3 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .feature-item p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .run-info {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .run-info h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        
+        .access-info {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .access-info h3 {
+            color: #155724;
+            margin-bottom: 15px;
+        }
+        
+        .access-info a {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .access-info a:hover {
+            background: #218838;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .tech-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><span>🎭</span>笑话推荐系统</h1>
+            <p>基于 Item-Item 协同过滤的智能推荐应用</p>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2><span>📋</span>项目简介</h2>
+                <p>本项目是一个基于协同过滤算法的笑话推荐系统，通过分析用户对笑话的评分数据，学习笑话之间的相似度，并为用户提供个性化的笑话推荐。</p>
+                <p>系统包含完整的用户交互流程：浏览笑话 → 评分 → 获取推荐 → 评价推荐 → 查看满意度。</p>
+            </div>
+            
+            <div class="section">
+                <h2><span>✨</span>核心功能</h2>
+                <ul class="feature-list">
+                    <li class="feature-item">
+                        <div class="icon">📖</div>
+                        <h3>随机笑话浏览</h3>
+                        <p>随机展示未评分的笑话供用户浏览</p>
+                    </li>
+                    <li class="feature-item">
+                        <div class="icon">⭐</div>
+                        <h3>智能评分系统</h3>
+                        <p>支持-10到10分的精细评分</p>
+                    </li>
+                    <li class="feature-item">
+                        <div class="icon">🎯</div>
+                        <h3>个性化推荐</h3>
+                        <p>基于用户偏好生成Top-5推荐</p>
+                    </li>
+                    <li class="feature-item">
+                        <div class="icon">📊</div>
+                        <h3>满意度评估</h3>
+                        <p>实时计算推荐满意度</p>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2><span>🛠️</span>技术栈</h2>
+                <div class="tech-stack">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Streamlit</span>
+                    <span class="tech-tag">Pandas</span>
+                    <span class="tech-tag">Scikit-learn</span>
+                    <span class="tech-tag">Cosine Similarity</span>
+                </div>
+            </div>
+            
+            <div class="run-info">
+                <h3>🚀 启动方式</h3>
+                <p>在命令行中执行以下命令启动应用：</p>
+                <div class="code-block">cd joke_recommendation_app<br>venv/Scripts/python -m streamlit run streamlit_app.py --server.port 8501</div>
+            </div>
+            
+            <div class="access-info">
+                <h3>🌐 访问地址</h3>
+                <a href="http://localhost:8501" target="_blank">http://localhost:8501</a>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2026 笑话推荐系统 | 基于 Item-Item 协同过滤算法</p>
+            <p>项目地址: <a href="file:///C:/Users/windf/Documents/trae_projects/1/joke_recommendation_app">joke_recommendation_app</a></p>
+        </div>
+    </div>
+</body>
+</html>
